@@ -1,0 +1,39 @@
+version: '3'
+services:
+  service1:
+    build: ./service1
+    container_name: service1
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongo
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - microservices-network
+
+  service2:
+    build: ./service2
+    container_name: service2
+    ports:
+      - "5001:5001"
+    environment:
+      - FLASK_ENV=development
+    networks:
+      - microservices-network
+
+  mongo:
+    image: mongo:5.0
+    container_name: mongo
+    ports:
+      - "27017:27017"
+    networks:
+      - microservices-network
+    volumes:
+      - mongodb_data:/data/db
+
+networks:
+  microservices-network:
+
+volumes:
+  mongodb_data:
